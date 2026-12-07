@@ -1,12 +1,19 @@
 package pe.edu.uni.campusfind;
 
+import pe.edu.uni.campusfind.model.Custodia;
+import pe.edu.uni.campusfind.model.Objeto;
+import pe.edu.uni.campusfind.model.Reclamo;
+import pe.edu.uni.campusfind.repository.FakeCustodiaRepository;
+import pe.edu.uni.campusfind.repository.FakeReclamoRepository;
 import pe.edu.uni.campusfind.repository.FakeUsuarioRepository;
 import pe.edu.uni.campusfind.security.SessionManager;
 import pe.edu.uni.campusfind.service.AuthService;
+import pe.edu.uni.campusfind.service.CustodiaService;
+import pe.edu.uni.campusfind.service.ReclamoService;
 
 public class MainTest {
     public static void main(String[] args) {
-        // 1. Inicializamos nuestra "base de datos" y el servicio
+        // 1. Inicializamos nuestra "base de datos" y el servicio de usuarios
         FakeUsuarioRepository repositorio = new FakeUsuarioRepository();
         AuthService authService = new AuthService(repositorio);
         SessionManager sesion = SessionManager.getInstance();
@@ -36,6 +43,25 @@ public class MainTest {
 
         if (sesion.haySesionActiva()) {
             System.out.println("Bienvenido, " + sesion.getUsuarioActual().getNombre() + " (" + sesion.getUsuarioActual().getRol() + ")");
+        }
+
+        // --- PRUEBA 5: Flujo de Custodia y Reclamos ---
+        System.out.println("\n--- PRUEBA 5: Custodia y Reclamo ---");
+        Objeto objetoPrueba = new Objeto(101, "Módulo de electrónica", 1, "Tiene cables de colores");
+        CustodiaService custodiaService = new CustodiaService(new FakeCustodiaRepository());
+        ReclamoService reclamoService = new ReclamoService(new FakeReclamoRepository());
+
+        // Ingreso a custodia
+        Custodia custodia = custodiaService.ingresarObjetoACustodia(objetoPrueba, "Estante B - Casillero 2");
+        System.out.println("Estado inicial en custodia: " + (custodia != null ? custodia.getEstado() : "ERROR"));
+
+        // Reclamo válido (asumiendo usuario activo con ID distinto a 1)
+        Reclamo reclamo = reclamoService.crearReclamo(objetoPrueba, "Cables multicolor y etiqueta lateral");
+        if (reclamo != null) {
+            reclamoService.aprobarReclamo(reclamo.getIdReclamo());
+            custodiaService.entregarObjeto(objetoPrueba.getIdObjeto());
+            System.out.println("Estado del reclamo: " + reclamo.getEstado());
+            System.out.println("Estado final en custodia: " + custodiaService.consultarCustodiaPorObjeto(objetoPrueba.getIdObjeto()).getEstado());
         }
     }
 }

@@ -1,5 +1,7 @@
 package pe.edu.uni.campusfind;
 
+import pe.edu.uni.campusfind.controller.CustodiaController;
+import pe.edu.uni.campusfind.controller.ReclamoController;
 import pe.edu.uni.campusfind.model.Custodia;
 import pe.edu.uni.campusfind.model.Objeto;
 import pe.edu.uni.campusfind.model.Reclamo;
@@ -62,6 +64,23 @@ public class MainTest {
             custodiaService.entregarObjeto(objetoPrueba.getIdObjeto());
             System.out.println("Estado del reclamo: " + reclamo.getEstado());
             System.out.println("Estado final en custodia: " + custodiaService.consultarCustodiaPorObjeto(objetoPrueba.getIdObjeto()).getEstado());
+        }
+
+        // --- PRUEBA 6: Controladores de Custodia y Reclamo ---
+        System.out.println("\n--- PRUEBA 6: Controladores ---");
+        CustodiaController custodiaController = new CustodiaController(custodiaService);
+        ReclamoController reclamoController = new ReclamoController(reclamoService);
+
+        Objeto objeto2 = new Objeto(102, "Multímetro digital", 1, "Pantalla retroiluminada azul");
+        Custodia c2 = custodiaController.registrarIngreso(objeto2, "Estante A - Casillero 1");
+        System.out.println("Ingreso vía controller: " + (c2 != null ? c2.getEstado() : "ERROR"));
+
+        Reclamo r2 = reclamoController.solicitarReclamo(objeto2, "Tiene una marca en la carcasa");
+        if (r2 != null) {
+            reclamoController.aprobar(r2.getIdReclamo());
+            custodiaController.registrarSalida(objeto2.getIdObjeto());
+            System.out.println("Reclamo vía controller: " + r2.getEstado());
+            System.out.println("Salida vía controller: " + custodiaController.buscarPorObjeto(objeto2.getIdObjeto()).getEstado());
         }
     }
 }

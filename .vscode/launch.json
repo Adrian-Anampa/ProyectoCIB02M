@@ -5,7 +5,7 @@
       "type": "java",
       "name": "Ejecutar Objetos Perdidos (JavaFX)",
       "request": "launch",
-      "mainClass": "pe.edu.objetoshallados.App",
+      "mainClass": "pe.edu.objetoshallados.Launcher",
       "projectName": "objetos-perdidos"
     }
   ]

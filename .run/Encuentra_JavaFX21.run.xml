@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Encuentra+ - JavaFX 21" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="pe.edu.objetoshallados.Launcher" />
+    <module name="objetos-perdidos" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <envs>
+      <env name="APP_MODE" value="mock" />
+    </envs>
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

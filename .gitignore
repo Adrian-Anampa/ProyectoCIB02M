@@ -4,7 +4,13 @@ target/
 .kotlin/
 
 # IntelliJ IDEA
-.idea/
+.idea/*
+!.idea/.name
+!.idea/.gitignore
+!.idea/misc.xml
+!.idea/compiler.xml
+!.idea/encodings.xml
+!.idea/vcs.xml
 *.iws
 *.iml
 *.ipr
@@ -25,6 +31,7 @@ target/
 /nbdist/
 /.nb-gradle/
 build/
+out/
 
 # VS Code: se comparten configuraciones; solo se ignoran logs
 .vscode/*.log

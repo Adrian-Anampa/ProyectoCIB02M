@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Avance de informe — Encuentra+</title>
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #dfe5ec; }
+    body { color: #172436; font-family: "Segoe UI", Arial, sans-serif; font-size: 9.2pt; line-height: 1.38; }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 8mm;
+      padding: 17mm 17mm 17mm 18mm;
+      background: white;
+      position: relative;
+      page-break-after: always;
+      overflow: hidden;
+    }
+    .page:last-child { page-break-after: auto; }
+    .header {
+      height: 9mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #d8e0e8;
+      color: #657386;
+      font-size: 7.8pt;
+      letter-spacing: .02em;
+      margin-bottom: 8mm;
+    }
+    .header strong { color: #123e69; font-size: 8.2pt; }
+    .footer {
+      position: absolute;
+      left: 18mm;
+      right: 17mm;
+      bottom: 7mm;
+      border-top: 1px solid #d8e0e8;
+      padding-top: 2.4mm;
+      display: flex;
+      justify-content: space-between;
+      color: #6f7c8e;
+      font-size: 7.4pt;
+    }
+    h1, h2, h3, h4 { margin: 0; color: #123e69; line-height: 1.16; }
+    h1 { font-size: 25pt; letter-spacing: -.03em; }
+    h2 { font-size: 18pt; padding-bottom: 3mm; border-bottom: 2px solid #d7a82d; margin-bottom: 6mm; }
+    h3 { font-size: 12.3pt; margin: 5mm 0 2.5mm; }
+    h4 { font-size: 9.7pt; margin: 3.5mm 0 1.5mm; }
+    p { margin: 0 0 3.2mm; }
+    ul, ol { margin: 2mm 0 3mm 5mm; padding-left: 4mm; }
+    li { margin: 0 0 1.4mm; }
+    a { color: #0b67a3; text-decoration: none; }
+    .muted { color: #657386; }
+    .small { font-size: 8pt; }
+    .tiny { font-size: 7.2pt; }
+    .eyebrow { text-transform: uppercase; color: #0b67a3; font-size: 8pt; font-weight: 700; letter-spacing: .13em; }
+    .lead { font-size: 11pt; line-height: 1.52; color: #2a3c51; }
+    .rule { height: 1px; background: #d8e0e8; margin: 4mm 0; }
+    .accent-rule { width: 38mm; height: 4px; background: #d7a82d; margin: 5mm 0; }
+    .callout { border-left: 4px solid #0b67a3; background: #eef6fb; padding: 3.5mm 4mm; margin: 3.5mm 0; }
+    .warning { border-left-color: #d29117; background: #fff7e5; }
+    .success { border-left-color: #2b8b68; background: #edf8f3; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+    .card { border: 1px solid #d8e0e8; border-radius: 2.5mm; padding: 4mm; background: #fff; }
+    .card h3 { margin-top: 0; }
+    .card h4 { margin-top: 0; }
+    .metric { border-top: 4px solid #0b67a3; }
+    .metric .number { color: #123e69; font-weight: 750; font-size: 20pt; line-height: 1; margin-bottom: 1.5mm; }
+    table { width: 100%; border-collapse: collapse; margin: 3mm 0 4mm; font-size: 8.2pt; }
+    th { background: #123e69; color: white; text-align: left; padding: 2.2mm 2.4mm; font-weight: 650; }
+    td { border-bottom: 1px solid #dbe2e9; padding: 2mm 2.4mm; vertical-align: top; }
+    tr:nth-child(even) td { background: #f6f8fa; }
+    .dense { font-size: 7.45pt; line-height: 1.25; }
+    .dense th, .dense td { padding: 1.4mm 1.7mm; }
+    .status { display: inline-block; border-radius: 20px; padding: .8mm 2mm; font-weight: 700; font-size: 6.8pt; white-space: nowrap; }
+    .done { color: #176149; background: #dff2e9; }
+    .branch { color: #0e5c8a; background: #dfeff9; }
+    .partial { color: #875a00; background: #fff0c8; }
+    .pending { color: #7a3e43; background: #f8e3e5; }
+    .figure { margin: 4mm 0; border: 1px solid #d8e0e8; border-radius: 3mm; padding: 5mm; background: #fbfcfd; }
+    .caption { color: #59697d; text-align: center; font-size: 7.6pt; margin-top: 2.5mm; }
+    .flow { display: flex; align-items: center; justify-content: center; gap: 2.5mm; flex-wrap: wrap; }
+    .flow .node { min-width: 28mm; text-align: center; border-radius: 2mm; padding: 3mm 2mm; background: #123e69; color: white; font-weight: 700; }
+    .flow .node.alt { background: #0b67a3; }
+    .flow .node.gold { background: #b47f09; }
+    .flow .arrow { color: #8896a8; font-size: 16pt; font-weight: 700; }
+    .db-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; }
+    .db-table { border-radius: 2mm; border: 1px solid #b9c8d7; background: white; overflow: hidden; text-align: center; }
+    .db-table strong { display: block; padding: 2mm 1mm; color: white; background: #0b67a3; }
+    .db-table span { display: block; padding: 1.7mm 1mm; color: #516176; font-size: 7pt; }
+    .toc-row { display: grid; grid-template-columns: auto 1fr auto; gap: 2mm; margin: 0 0 3mm; align-items: end; }
+    .toc-dots { border-bottom: 1px dotted #96a3b2; transform: translateY(-1.4mm); }
+    .cover { padding: 19mm 20mm 18mm; background: linear-gradient(150deg, #f8fbfd 0%, #fff 48%, #eef5f9 100%); }
+    .cover .institution { color: #123e69; font-size: 10.2pt; font-weight: 700; line-height: 1.45; letter-spacing: .04em; }
+    .cover .hero { margin-top: 39mm; width: 150mm; }
+    .cover .project { font-size: 34pt; color: #123e69; font-weight: 800; letter-spacing: -.045em; margin-top: 3mm; }
+    .cover .subtitle { font-size: 16pt; color: #304b68; margin-top: 3mm; }
+    .cover .meta { margin-top: 22mm; display: grid; grid-template-columns: 42mm 1fr; gap: 2.2mm 5mm; width: 155mm; }
+    .cover .meta .label { color: #67778a; font-weight: 600; }
+    .cover .meta .value { color: #1d3148; }
+    .cover .stamp { position: absolute; right: 20mm; top: 21mm; width: 29mm; height: 29mm; border: 2px solid #123e69; border-radius: 50%; display: grid; place-items: center; color: #123e69; font-weight: 800; text-align: center; line-height: 1.05; font-size: 9pt; }
+    .cover .band { position: absolute; left: 0; top: 0; bottom: 0; width: 7mm; background: #123e69; }
+    .cover .gold-band { position: absolute; left: 7mm; top: 0; bottom: 0; width: 2mm; background: #d7a82d; }
+    .role { border-top: 4px solid #0b67a3; min-height: 52mm; }
+    .role.po { border-top-color: #d7a82d; }
+    .role.sm { border-top-color: #2b8b68; }
+    .checklist { list-style: none; margin-left: 0; padding-left: 0; }
+    .checklist li { padding-left: 5mm; position: relative; }
+    .checklist li::before { content: "✓"; position: absolute; left: 0; color: #2b8b68; font-weight: 800; }
+    .pending-list li::before { content: "→"; color: #d29117; }
+    .note-box { border: 1px dashed #aebac6; border-radius: 2mm; padding: 3mm; color: #536379; }
+    .no-break { break-inside: avoid; page-break-inside: avoid; }
+
+    /* Versión monocromática solicitada: blanco, negro y escala de grises. */
+    html, body { background: #fff; }
+    body { color: #111; }
+    .page { background: #fff; }
+    .header { border-bottom-color: #aaa; color: #444; }
+    .header strong, h1, h2, h3, h4 { color: #111; }
+    h2 { border-bottom-color: #333; }
+    .footer { border-top-color: #aaa; color: #444; }
+    a { color: #111; text-decoration: underline; }
+    .muted { color: #555; }
+    .eyebrow { color: #111; }
+    .lead { color: #222; }
+    .rule { background: #aaa; }
+    .accent-rule { background: #333; }
+    .callout, .callout.warning, .callout.success {
+      border-left-color: #222;
+      background: #fff;
+    }
+    .card { border-color: #999; background: #fff; }
+    .metric { border-top-color: #222; }
+    .metric .number { color: #111; }
+    th { background: #222; color: #fff; }
+    td { border-bottom-color: #bbb; }
+    tr:nth-child(even) td { background: #f2f2f2; }
+    .status, .done, .branch, .partial, .pending {
+      color: #111;
+      background: #eee;
+      border: 1px solid #777;
+    }
+    .figure { border-color: #999; background: #fff; }
+    .caption { color: #444; }
+    .flow .node, .flow .node.alt, .flow .node.gold { background: #333; color: #fff; }
+    .flow .node.alt { background: #555; }
+    .flow .node.gold { background: #777; }
+    .flow .arrow { color: #555; }
+    .db-table { border-color: #888; background: #fff; }
+    .db-table strong { background: #333; color: #fff; }
+    .db-table span { color: #333; }
+    .toc-dots { border-bottom-color: #777; }
+    .cover { background: #fff; }
+    .cover .institution, .cover .project { color: #111; }
+    .cover .subtitle { color: #222; }
+    .cover .meta .label { color: #444; }
+    .cover .meta .value { color: #111; }
+    .cover .stamp { border-color: #111; color: #111; }
+    .cover .band { background: #111; }
+    .cover .gold-band { background: #777; }
+    .role, .role.po, .role.sm { border-top-color: #333; }
+    .checklist li::before, .pending-list li::before { color: #111; }
+    .note-box { border-color: #777; color: #333; }
+  </style>
+</head>
+<body>
+
+  <section class="page cover" id="page-1">
+    <div class="band"></div><div class="gold-band"></div>
+    <div class="stamp">UNI<br>FIEE</div>
+    <div class="institution">
+      UNIVERSIDAD NACIONAL DE INGENIERÍA<br>
+      Facultad de Ingeniería Eléctrica y Electrónica<br>
+      Ingeniería de Software · CIB02
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Documento de avance · versión parcial</div>
+      <div class="project">ENCUENTRA+</div>
+      <div class="subtitle">Sistema de Objetos Perdidos y Encontrados</div>
+      <div class="accent-rule"></div>
+      <h1>Avance del informe del proyecto de software</h1>
+      <p class="lead" style="margin-top:5mm">Estado comprobable del desarrollo, metodología, responsabilidades del equipo y requisitos del sistema, con énfasis en la rama <strong>database</strong>.</p>
+    </div>
+
+    <div class="meta">
+      <div class="label">Integrantes</div><div class="value">Oscar · Renato · Adrian · Han</div>
+      <div class="label">Docente</div><div class="value">Ing. M.I.A. Homar Dávila Padilla</div>
+      <div class="label">Rama analizada</div><div class="value"><strong>database</strong> · commit 50c9647</div>
+      <div class="label">Repositorio</div><div class="value"><a href="https://github.com/Adrian-Anampa/ProyectoCIB02M.git">github.com/Adrian-Anampa/ProyectoCIB02M.git</a></div>
+      <div class="label">Fecha de corte</div><div class="value">3 de noviembre de 2026</div>
+    </div>
+
+    <div class="footer"><span>Avance de informe · No corresponde a la entrega final</span><span>Página 1</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Ingeniería de Software · CIB02</span></div>
+    <h2>2. Índice</h2>
+
+    <div class="toc-row"><strong>1. Carátula</strong><span class="toc-dots"></span><span>1</span></div>
+    <div class="toc-row"><strong>2. Índice</strong><span class="toc-dots"></span><span>2</span></div>
+    <div class="toc-row"><strong>3. Índice de figuras</strong><span class="toc-dots"></span><span>3</span></div>
+    <div class="toc-row"><strong>4. Objetivo</strong><span class="toc-dots"></span><span>4</span></div>
+    <div class="toc-row"><strong>5. Detalle del software a construir</strong><span class="toc-dots"></span><span>5</span></div>
+    <div class="toc-row"><span>5.1 Alcance, actores y módulos</span><span class="toc-dots"></span><span>5</span></div>
+    <div class="toc-row"><span>5.2 Arquitectura y tecnologías</span><span class="toc-dots"></span><span>6</span></div>
+    <div class="toc-row"><span>5.3 Estado de la rama database</span><span class="toc-dots"></span><span>7</span></div>
+    <div class="toc-row"><span>5.4 Requisitos funcionales</span><span class="toc-dots"></span><span>8–9</span></div>
+    <div class="toc-row"><span>5.5 Requisitos no funcionales</span><span class="toc-dots"></span><span>10</span></div>
+    <div class="toc-row"><strong>6. Necesidad que soluciona</strong><span class="toc-dots"></span><span>4</span></div>
+    <div class="toc-row"><strong>7. Metodología de desarrollo y justificación</strong><span class="toc-dots"></span><span>11</span></div>
+    <div class="toc-row"><span>7.1 Scrum adaptado</span><span class="toc-dots"></span><span>11</span></div>
+    <div class="toc-row"><span>7.2 Roles y responsabilidades</span><span class="toc-dots"></span><span>12</span></div>
+    <div class="toc-row"><span>7.3 Estado consolidado, riesgos y siguientes pasos</span><span class="toc-dots"></span><span>13</span></div>
+
+    <div class="callout" style="margin-top:12mm">
+      <strong>Alcance de este documento.</strong> Es un avance parcial. No incluye todavía la documentación completa de las siete fases del ciclo de vida, los siete diagramas UML definitivos, las conclusiones finales ni el plan de despliegue cerrado. Esos elementos corresponden a la consolidación de la Semana 15.
+    </div>
+
+    <h3>Criterio de lectura del estado</h3>
+    <table>
+      <tr><th>Etiqueta</th><th>Significado en este avance</th></tr>
+      <tr><td><span class="status done">BD IMPLEMENTADA</span></td><td>Existe evidencia directa en la rama <em>database</em>.</td></tr>
+      <tr><td><span class="status branch">RAMA FUNCIONAL</span></td><td>Existe código o prueba en <em>feature/modulo-usuarios</em>, aún sin integración demostrada con <em>database</em>.</td></tr>
+      <tr><td><span class="status partial">PARCIAL</span></td><td>Hay diseño, estructura o soporte de datos, pero falta integración o validación completa.</td></tr>
+      <tr><td><span class="status pending">PENDIENTE</span></td><td>No se encontró evidencia suficiente en el corte revisado.</td></tr>
+    </table>
+
+    <div class="footer"><span>Documento de avance · Corte: 03/11/2026</span><span>Página 2</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Índice de figuras y resumen</span></div>
+    <h2>3. Índice de figuras</h2>
+
+    <div class="toc-row"><span>Figura 1. Arquitectura por capas prevista para el aplicativo</span><span class="toc-dots"></span><span>6</span></div>
+    <div class="toc-row"><span>Figura 2. Modelo lógico implementado en la rama database</span><span class="toc-dots"></span><span>7</span></div>
+    <div class="toc-row"><span>Figura 3. Ciclo de trabajo de Scrum adaptado</span><span class="toc-dots"></span><span>11</span></div>
+
+    <h3 style="margin-top:13mm">Resumen ejecutivo del avance</h3>
+    <p class="lead">Encuentra+ es una aplicación de escritorio para registrar, localizar, reclamar y devolver objetos encontrados dentro de una institución. El avance revisado demuestra dos líneas de trabajo: una base de datos estructurada en la rama <strong>database</strong> y un incremento funcional de interfaz y servicios en <strong>feature/modulo-usuarios</strong>. La integración de ambas líneas todavía debe cerrarse.</p>
+
+    <div class="grid-3" style="margin-top:7mm">
+      <div class="card metric"><div class="number">8</div><strong>tablas SQL Server</strong><p class="small muted">Usuarios, objetos, fotos, reclamos, custodia, avisos, bitácora y códigos QR.</p></div>
+      <div class="card metric"><div class="number">9</div><strong>índices</strong><p class="small muted">Cuatro filtros de catálogo, cuatro apoyos por clave foránea y una regla de aprobación única.</p></div>
+      <div class="card metric"><div class="number">1 000</div><strong>objetos de prueba</strong><p class="small muted">Datos reproducibles para filtros, estados, reclamos e indicadores.</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:4mm">
+      <div class="card metric"><div class="number">15</div><strong>comprobaciones SQL</strong><p class="small muted">Definidas en <code>pruebas.sql</code>; falta registrar una ejecución real en SQL Server.</p></div>
+      <div class="card metric"><div class="number">4</div><strong>integrantes</strong><p class="small muted">Responsabilidades funcionales y técnicas diferenciadas por módulos.</p></div>
+      <div class="card metric"><div class="number">3</div><strong>ramas visibles</strong><p class="small muted"><em>main</em>, <em>database</em> y <em>feature/modulo-usuarios</em>.</p></div>
+    </div>
+
+    <div class="callout warning" style="margin-top:7mm">
+      <strong>Lectura responsable.</strong> “Definido en scripts” no equivale a “validado en producción”. El informe diferencia la evidencia escrita de la ejecución verificada y evita declarar como integrado aquello que permanece en ramas distintas.
+    </div>
+
+    <div class="footer"><span>Documento de avance · Evidencia del repositorio local</span><span>Página 3</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Objetivo y necesidad</span></div>
+    <h2>4. Objetivo</h2>
+    <p class="lead">Desarrollar una aplicación de escritorio en Java 21 y JavaFX que permita a estudiantes y administradores gestionar el ciclo completo de objetos perdidos y encontrados —publicación, búsqueda, reclamo, verificación, notificación y devolución—, manteniendo la información en Microsoft SQL Server mediante una arquitectura modular que separe interfaz, lógica de negocio y persistencia.</p>
+
+    <h2 style="margin-top:12mm">6. Necesidad que soluciona</h2>
+    <p>En una institución educativa, la atención de objetos perdidos suele depender de mensajes aislados, publicaciones informales o registros manuales. Esto dificulta relacionar un objeto con su propietario, comprobar quién lo reclama, conocer el estado de la devolución y mantener evidencia de las decisiones administrativas.</p>
+
+    <div class="grid-2" style="margin-top:5mm">
+      <div class="card">
+        <h3>Problemas observados</h3>
+        <ul>
+          <li>Información dispersa y poco consultable.</li>
+          <li>Falta de filtros por categoría, lugar, fecha o estado.</li>
+          <li>Reclamos sin validación suficiente de propiedad.</li>
+          <li>Ausencia de trazabilidad sobre aprobación y entrega.</li>
+          <li>Dificultad para obtener indicadores del servicio.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Respuesta propuesta</h3>
+        <ul>
+          <li>Catálogo institucional de objetos encontrados.</li>
+          <li>Flujo controlado de reclamo y custodia.</li>
+          <li>Roles separados para estudiante y administrador.</li>
+          <li>Avisos, QR y bitácora de acciones relevantes.</li>
+          <li>Datos centralizados y consistentes en SQL Server.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Valor esperado</h3>
+    <p>El sistema busca reducir el tiempo de búsqueda y devolución, disminuir entregas equivocadas y proporcionar un historial auditable. Para el equipo de desarrollo, el proyecto también permite aplicar JavaFX, MVC/capas, JDBC, control de versiones, modelado de datos y pruebas sobre un caso de uso institucional verificable.</p>
+
+    <div class="callout success">
+      <strong>Criterio de éxito del avance:</strong> disponer de una base de datos coherente y reconstruible, requisitos trazables y módulos funcionales demostrables, antes de integrar y validar el aplicativo completo.
+    </div>
+
+    <div class="footer"><span>Documento de avance · Objetivo y problema</span><span>Página 4</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Detalle funcional</span></div>
+    <h2>5. Detalle del software a construir</h2>
+    <h3>5.1 Alcance, actores y módulos</h3>
+    <p>El producto será un aplicativo de escritorio para una comunidad educativa. El estudiante podrá registrar su cuenta, consultar objetos encontrados, publicar hallazgos, presentar reclamos y revisar sus avisos. El administrador podrá evaluar reclamos, controlar entregas, revisar la bitácora y consultar indicadores.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Actor: Estudiante</h3>
+        <ul>
+          <li>Registro, inicio y cierre de sesión.</li>
+          <li>Publicación y edición controlada de objetos.</li>
+          <li>Catálogo, filtros y detalle del objeto.</li>
+          <li>Reclamo y respuesta de verificación.</li>
+          <li>Consulta de reclamos, avisos y QR.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Actor: Administrador</h3>
+        <ul>
+          <li>Revisión, aprobación y rechazo de reclamos.</li>
+          <li>Confirmación del flujo de devolución.</li>
+          <li>Consulta de objetos y estados.</li>
+          <li>Supervisión de bitácora.</li>
+          <li>Indicadores y estadísticas operativas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Módulos previstos</h3>
+    <table>
+      <tr><th>Módulo</th><th>Propósito</th><th>Evidencia actual</th></tr>
+      <tr><td>M1 · Usuarios</td><td>Registro, autenticación, roles, sesión y bloqueo.</td><td><span class="status branch">RAMA FUNCIONAL</span> + tabla <code>usuario</code></td></tr>
+      <tr><td>M2 · Objetos</td><td>Publicación, edición, catálogo, filtros, fotos y detalle.</td><td><span class="status branch">RAMA FUNCIONAL</span> + tablas <code>objeto/foto</code></td></tr>
+      <tr><td>M3 · Reclamos</td><td>Solicitud, seguimiento, aprobación o rechazo.</td><td><span class="status partial">PARCIAL</span> en interfaz, servicio y BD</td></tr>
+      <tr><td>M4 · Custodia</td><td>Pregunta y característica privada para validar propiedad.</td><td><span class="status partial">PARCIAL</span> tabla y pantalla</td></tr>
+      <tr><td>M5 · QR</td><td>Identificador visual del objeto.</td><td><span class="status branch">RAMA FUNCIONAL</span> + tabla <code>codigo_qr</code></td></tr>
+      <tr><td>M6 · Avisos</td><td>Notificación de cambios en los reclamos.</td><td><span class="status branch">RAMA FUNCIONAL</span> + tabla <code>aviso</code></td></tr>
+      <tr><td>M7 · Indicadores</td><td>Conteos por estado/categoría y reclamos pendientes.</td><td><span class="status partial">PARCIAL</span> consultas y vista</td></tr>
+      <tr><td>Auditoría</td><td>Registro de acciones relevantes y trazabilidad.</td><td><span class="status partial">PARCIAL</span> tabla y vista de bitácora</td></tr>
+    </table>
+
+    <div class="note-box small"><strong>Fuera de este corte:</strong> el empaquetado final, la instalación en otro equipo, el backup <code>.bak</code>, las evidencias completas de despliegue y los diagramas UML definitivos aún no forman parte del incremento validado.</div>
+
+    <div class="footer"><span>Documento de avance · Alcance funcional</span><span>Página 5</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Arquitectura y tecnologías</span></div>
+    <h2>5.2 Arquitectura y tecnologías</h2>
+    <p>La solución adopta una separación por capas compatible con el patrón MVC solicitado para el curso. La vista no ejecuta SQL; los controladores coordinan la interacción, los servicios aplican reglas de negocio y los repositorios encapsulan el acceso mediante JDBC.</p>
+
+    <div class="figure">
+      <div class="flow">
+        <div class="node">FXML + CSS<br><span class="tiny">Vista</span></div><div class="arrow">→</div>
+        <div class="node alt">Controller<br><span class="tiny">Interacción</span></div><div class="arrow">→</div>
+        <div class="node alt">Service<br><span class="tiny">Reglas</span></div><div class="arrow">→</div>
+        <div class="node gold">Repository<br><span class="tiny">Persistencia</span></div><div class="arrow">→</div>
+        <div class="node">SQL Server<br><span class="tiny">Datos</span></div>
+      </div>
+      <div class="caption">Figura 1. Arquitectura por capas prevista para el aplicativo.</div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <h3>Tecnologías definidas</h3>
+        <table>
+          <tr><th>Componente</th><th>Elección</th></tr>
+          <tr><td>Lenguaje / JDK</td><td>Java · JDK 21</td></tr>
+          <tr><td>Interfaz</td><td>JavaFX 21, FXML, CSS, Scene Builder</td></tr>
+          <tr><td>Construcción</td><td>Maven / Maven Wrapper</td></tr>
+          <tr><td>Persistencia</td><td>Microsoft SQL Server + JDBC</td></tr>
+          <tr><td>Seguridad</td><td>BCrypt y variables de entorno</td></tr>
+          <tr><td>QR</td><td>ZXing</td></tr>
+          <tr><td>Pruebas</td><td>JUnit 5 + scripts T-SQL</td></tr>
+          <tr><td>Versionamiento</td><td>Git y GitHub</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3>Decisiones técnicas observadas</h3>
+        <ul>
+          <li>Repositorios intercambiables: datos simulados y SQL Server.</li>
+          <li>Contraseñas almacenadas como hash, no en texto plano.</li>
+          <li>Imágenes conservadas en disco; la BD registra la ruta.</li>
+          <li>Consultas parametrizables para usar <code>PreparedStatement</code>.</li>
+          <li>Restricciones e índices trasladan integridad crítica a la BD.</li>
+          <li>FXML, CSS y recursos separados del código Java.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout warning">
+      <strong>Situación de integración.</strong> La rama <em>database</em> contiene el incremento SQL, pero su <code>pom.xml</code> está vacío y conserva marcadores de estructura. La aplicación Java/JavaFX está en la rama funcional; por ello, la arquitectura completa todavía no puede considerarse integrada en una única línea de entrega.
+    </div>
+
+    <div class="footer"><span>Documento de avance · Diseño técnico</span><span>Página 6</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Rama database</span></div>
+    <h2>5.3 Estado de la rama <em>database</em></h2>
+    <p>La revisión se realizó sobre el commit <strong>50c9647</strong>, cuyo mensaje registra “8 tablas con claves, restricciones e índices de búsqueda”. Frente a <em>main</em>, la rama incorpora ocho archivos y aproximadamente 410 líneas asociadas exclusivamente a base de datos.</p>
+
+    <div class="figure">
+      <div class="db-grid">
+        <div class="db-table"><strong>usuario</strong><span>roles, hash, bloqueo</span></div>
+        <div class="db-table"><strong>objeto</strong><span>hallazgo, estado, publicador</span></div>
+        <div class="db-table"><strong>foto</strong><span>ruta del archivo</span></div>
+        <div class="db-table"><strong>reclamo</strong><span>estado y respuesta</span></div>
+        <div class="db-table"><strong>custodia</strong><span>pregunta y dato privado</span></div>
+        <div class="db-table"><strong>aviso</strong><span>mensaje y lectura</span></div>
+        <div class="db-table"><strong>bitacora</strong><span>acción y detalle</span></div>
+        <div class="db-table"><strong>codigo_qr</strong><span>código único por objeto</span></div>
+      </div>
+      <div class="caption">Figura 2. Modelo lógico implementado en la rama database.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Avance comprobable</h3>
+        <ul class="checklist">
+          <li>Creación de <code>ObjetosPerdidosUNI</code> con colación española insensible a mayúsculas y tildes.</li>
+          <li>Ocho tablas con PK, FK, valores por defecto, reglas <code>CHECK</code> y restricciones <code>UNIQUE</code>.</li>
+          <li>Nueve índices; uno impide dos reclamos aprobados para el mismo objeto.</li>
+          <li>Tres usuarios semilla con hashes BCrypt.</li>
+          <li>Mil objetos ficticios y reclamos coherentes para pruebas.</li>
+          <li>Consultas base para usuarios, objetos, filtros e indicadores.</li>
+          <li>Quince comprobaciones T-SQL dentro de una transacción reversible.</li>
+          <li>Script de reconstrucción y usuario de aplicación con permisos de lectura/escritura.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Límites y hallazgos</h3>
+        <ul class="checklist pending-list">
+          <li>No se adjunta evidencia de una ejecución exitosa de <code>pruebas.sql</code> en SQL Server.</li>
+          <li><code>rebuild.sh</code> referencia <code>querys/consultas_repositorios.sql</code>, pero el archivo está en <code>database/</code>.</li>
+          <li>La rama aún no incorpora el código Java/JavaFX del incremento funcional.</li>
+          <li>No existe todavía una carpeta <code>db-backup</code> ni un archivo <code>.bak</code> final.</li>
+          <li>Falta documentar la restauración del backup y probarla en un equipo distinto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout"><strong>Conclusión del corte técnico:</strong> el esquema y sus datos de prueba están suficientemente definidos para iniciar la integración JDBC, pero la base no debe declararse “entregable final” hasta corregir la automatización, ejecutar las pruebas y generar/restaurar el backup.</div>
+
+    <div class="footer"><span>Documento de avance · Persistencia</span><span>Página 7</span></div>
+  </section>
+
+  <section class="page" id="page-8">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Requisitos funcionales I</span></div>
+    <h2>5.4 Requisitos funcionales</h2>
+    <p class="small">Los requisitos se formulan para el producto completo. La columna “Estado” indica solamente la evidencia hallada al 3 de noviembre de 2026.</p>
+
+    <table class="dense">
+      <tr><th style="width:14mm">ID</th><th>Requisito</th><th style="width:36mm">Estado / evidencia</th></tr>
+      <tr><td><strong>RF-01</strong></td><td>El sistema deberá permitir que un estudiante registre una cuenta con nombre, apellido, correo institucional y contraseña.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Servicio y prueba de registro.</td></tr>
+      <tr><td><strong>RF-02</strong></td><td>El sistema deberá autenticar usuarios, iniciar/cerrar sesión y habilitar opciones según los roles ESTUDIANTE o ADMIN.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Login, sesión y roles.</td></tr>
+      <tr><td><strong>RF-03</strong></td><td>El sistema deberá registrar intentos fallidos y permitir el bloqueo de una cuenta cuando corresponda a la política definida.</td><td><span class="status partial">PARCIAL</span><br>Campos y restricciones en BD.</td></tr>
+      <tr><td><strong>RF-04</strong></td><td>El estudiante deberá poder publicar un objeto encontrado indicando título, descripción, categoría, lugar y fecha de hallazgo.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Formulario, servicio y tabla.</td></tr>
+      <tr><td><strong>RF-05</strong></td><td>El sistema deberá permitir adjuntar una fotografía PNG/JPG, validarla y asociar su ruta al objeto publicado.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Prueba de imagen y tabla <code>foto</code>.</td></tr>
+      <tr><td><strong>RF-06</strong></td><td>El sistema deberá mostrar un catálogo de objetos con información resumida de fotografía, título, categoría, lugar, fecha y estado.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>FXML y repositorio mock.</td></tr>
+      <tr><td><strong>RF-07</strong></td><td>El usuario deberá poder buscar y filtrar objetos por palabra clave, categoría, lugar, rango de fecha y estado.</td><td><span class="status done">BD IMPLEMENTADA</span><br>Consulta e índices; UI en otra rama.</td></tr>
+      <tr><td><strong>RF-08</strong></td><td>El sistema deberá presentar el detalle completo de un objeto y las acciones disponibles para el usuario autenticado.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Vista y controlador.</td></tr>
+      <tr><td><strong>RF-09</strong></td><td>El publicador deberá poder editar una publicación propia únicamente mientras el objeto continúe disponible.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Caso probado en servicio.</td></tr>
+      <tr><td><strong>RF-10</strong></td><td>Un estudiante deberá poder crear un reclamo sobre un objeto y registrar su respuesta a la pregunta de verificación.</td><td><span class="status partial">PARCIAL</span><br>Flujo mock y estructura SQL.</td></tr>
+    </table>
+
+    <div class="callout success small"><strong>Trazabilidad principal:</strong> RF-04 a RF-10 se apoyan en las tablas <code>objeto</code>, <code>foto</code>, <code>reclamo</code> y <code>custodia</code>; la aplicación debe acceder a ellas mediante Service y Repository, nunca desde FXML o Controller con SQL directo.</div>
+
+    <div class="footer"><span>Documento de avance · Requisitos funcionales 1–10</span><span>Página 8</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Requisitos funcionales II</span></div>
+    <h2>5.4 Requisitos funcionales <span class="muted">(continuación)</span></h2>
+
+    <table class="dense">
+      <tr><th style="width:14mm">ID</th><th>Requisito</th><th style="width:36mm">Estado / evidencia</th></tr>
+      <tr><td><strong>RF-11</strong></td><td>El estudiante deberá poder consultar sus reclamos y conocer su estado: PENDIENTE, APROBADO o RECHAZADO.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Vista y controlador.</td></tr>
+      <tr><td><strong>RF-12</strong></td><td>El administrador deberá listar reclamos pendientes, revisar su evidencia y aprobarlos o rechazarlos.</td><td><span class="status partial">PARCIAL</span><br>Interfaz/servicio y tabla SQL.</td></tr>
+      <tr><td><strong>RF-13</strong></td><td>El sistema deberá mantener transiciones coherentes de objeto y reclamo, evitando más de un reclamo aprobado por objeto.</td><td><span class="status done">BD IMPLEMENTADA</span><br>Estados y índice único filtrado.</td></tr>
+      <tr><td><strong>RF-14</strong></td><td>El sistema deberá conservar una característica privada de custodia y mostrar al reclamante solo la pregunta de verificación.</td><td><span class="status done">BD IMPLEMENTADA</span><br>Tabla <code>custodia</code>; UI parcial.</td></tr>
+      <tr><td><strong>RF-15</strong></td><td>Al resolver un reclamo, el sistema deberá crear un aviso para el usuario y permitir marcarlo como leído.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Prueba y tabla <code>aviso</code>.</td></tr>
+      <tr><td><strong>RF-16</strong></td><td>El sistema deberá generar y mostrar un código QR único vinculado al identificador del objeto.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Prueba ZXing y tabla QR.</td></tr>
+      <tr><td><strong>RF-17</strong></td><td>El administrador deberá consultar indicadores de objetos por estado/categoría y reclamos pendientes.</td><td><span class="status partial">PARCIAL</span><br>Consultas y vista de indicadores.</td></tr>
+      <tr><td><strong>RF-18</strong></td><td>El sistema deberá registrar en bitácora las operaciones relevantes, identificando usuario, acción, objeto, detalle y fecha.</td><td><span class="status partial">PARCIAL</span><br>Tabla y pantalla de bitácora.</td></tr>
+      <tr><td><strong>RF-19</strong></td><td>El sistema deberá restringir el panel administrativo y sus acciones a usuarios con rol ADMIN.</td><td><span class="status branch">RAMA FUNCIONAL</span><br>Rol, navegación y panel.</td></tr>
+      <tr><td><strong>RF-20</strong></td><td>El sistema deberá permitir confirmar la devolución y reflejar el objeto como ENTREGADO, conservando el historial asociado.</td><td><span class="status partial">PARCIAL</span><br>Flujo definido en prueba SQL.</td></tr>
+    </table>
+
+    <h3>Reglas de negocio ya reflejadas en el modelo</h3>
+    <div class="grid-2">
+      <ul>
+        <li>Correo de usuario único.</li>
+        <li>Roles limitados a ESTUDIANTE y ADMIN.</li>
+        <li>Estados de objeto limitados a PUBLICADO, RECLAMADO y ENTREGADO.</li>
+        <li>Estados de reclamo limitados a PENDIENTE, APROBADO y RECHAZADO.</li>
+      </ul>
+      <ul>
+        <li>Un solo registro de custodia por objeto.</li>
+        <li>Un solo código QR por objeto y códigos no repetidos.</li>
+        <li>Un único reclamo aprobado por objeto.</li>
+        <li>Integridad referencial en fotos, reclamos, avisos y bitácora.</li>
+      </ul>
+    </div>
+
+    <div class="footer"><span>Documento de avance · Requisitos funcionales 11–20</span><span>Página 9</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Requisitos no funcionales</span></div>
+    <h2>5.5 Requisitos no funcionales</h2>
+
+    <table class="dense">
+      <tr><th style="width:16mm">ID</th><th>Requisito no funcional</th><th style="width:43mm">Criterio / evidencia actual</th></tr>
+      <tr><td><strong>RNF-01</strong></td><td>El aplicativo deberá ejecutarse con Java 21 y JavaFX 21 como solución de escritorio.</td><td>Configuración Maven visible en la rama funcional; pendiente integración.</td></tr>
+      <tr><td><strong>RNF-02</strong></td><td>La solución deberá respetar MVC y la secuencia Vista → Controller → Service → Repository → SQL Server.</td><td>Paquetes y contratos existentes; la interfaz no debe ejecutar SQL.</td></tr>
+      <tr><td><strong>RNF-03</strong></td><td>El acceso a SQL Server deberá realizarse mediante JDBC y consultas parametrizadas con <code>PreparedStatement</code>.</td><td>Consultas base con parámetros; integración final pendiente.</td></tr>
+      <tr><td><strong>RNF-04</strong></td><td>Las contraseñas no deberán almacenarse en texto plano y las credenciales de BD no deberán quedar en Git.</td><td>Hashes BCrypt y variables de entorno/<code>.env</code>.</td></tr>
+      <tr><td><strong>RNF-05</strong></td><td>La BD deberá preservar integridad mediante PK, FK, <code>UNIQUE</code>, <code>CHECK</code> y valores predeterminados.</td><td><span class="status done">BD IMPLEMENTADA</span></td></tr>
+      <tr><td><strong>RNF-06</strong></td><td>Las búsquedas frecuentes deberán apoyarse en índices y limitar resultados para evitar cargas innecesarias.</td><td>Nueve índices y consulta de catálogo con <code>TOP (50)</code>.</td></tr>
+      <tr><td><strong>RNF-07</strong></td><td>La interfaz deberá mantener identidad visual uniforme, navegación comprensible y adaptación al redimensionamiento normal.</td><td>CSS y FXML comunes; validación visual final pendiente.</td></tr>
+      <tr><td><strong>RNF-08</strong></td><td>Los formularios deberán tener etiquetas, navegación por teclado, contraste suficiente y mensajes comprensibles.</td><td>Requisito documentado; revisión de accesibilidad pendiente.</td></tr>
+      <tr><td><strong>RNF-09</strong></td><td>Las operaciones lentas no deberán bloquear el hilo de interfaz de JavaFX.</td><td>Criterio de diseño; prueba de concurrencia pendiente.</td></tr>
+      <tr><td><strong>RNF-10</strong></td><td>El código deberá ser modular, con nombres consistentes y componentes sustituibles para facilitar mantenimiento.</td><td>Servicios y repositorio mock/SQL Server en rama funcional.</td></tr>
+      <tr><td><strong>RNF-11</strong></td><td>El producto deberá admitir pruebas sin una conexión permanente a SQL Server.</td><td>Repositorio mock y pruebas JUnit existentes.</td></tr>
+      <tr><td><strong>RNF-12</strong></td><td>FXML, recursos e imágenes deberán usar rutas relativas y empaquetables.</td><td>Estructura de recursos existente; JAR final pendiente.</td></tr>
+      <tr><td><strong>RNF-13</strong></td><td>Los errores mostrados al usuario no deberán revelar excepciones, consultas SQL ni credenciales.</td><td>Criterio de interfaz; pruebas negativas pendientes.</td></tr>
+      <tr><td><strong>RNF-14</strong></td><td>La base final deberá contar con backup nativo <code>.bak</code> restaurable y ruta documentada en README.</td><td><span class="status pending">PENDIENTE</span></td></tr>
+    </table>
+
+    <div class="callout warning small"><strong>Prioridad de calidad inmediata:</strong> integrar el código con la BD, ejecutar los casos de prueba en un SQL Server limpio, verificar el flujo completo y conservar resultados reproducibles. Hasta entonces, los RNF de rendimiento, seguridad operativa y portabilidad permanecen parcialmente validados.</div>
+
+    <div class="footer"><span>Documento de avance · Requisitos no funcionales</span><span>Página 10</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Metodología</span></div>
+    <h2>7. Metodología de desarrollo usada y su justificación</h2>
+    <h3>7.1 Scrum adaptado a un proyecto académico</h3>
+    <p>El equipo trabaja con una aplicación de <strong>Scrum adaptado</strong>: desarrollo iterativo e incremental, organización del trabajo por módulos, entregas cortas y revisión mediante Git. La evidencia disponible —referencia a un primer sprint, división del backlog por responsables, ramas de trabajo y plantilla de pull request— es consistente con este enfoque.</p>
+
+    <div class="figure">
+      <div class="flow">
+        <div class="node">Product Backlog<br><span class="tiny">necesidades y RF</span></div><div class="arrow">→</div>
+        <div class="node alt">Planificación<br><span class="tiny">objetivo del sprint</span></div><div class="arrow">→</div>
+        <div class="node gold">Incremento<br><span class="tiny">código + BD + pruebas</span></div><div class="arrow">→</div>
+        <div class="node alt">Revisión<br><span class="tiny">demostración</span></div><div class="arrow">→</div>
+        <div class="node">Mejora<br><span class="tiny">retrospectiva</span></div>
+      </div>
+      <div class="caption">Figura 3. Ciclo de trabajo de Scrum adaptado.</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Por qué se ajusta al proyecto</h3>
+        <ul>
+          <li>El equipo es pequeño: cuatro integrantes con especialidades complementarias.</li>
+          <li>El alcance puede dividirse en módulos con valor demostrable.</li>
+          <li>Las dependencias entre interfaz, servicios y datos requieren revisiones frecuentes.</li>
+          <li>El ciclo académico exige avances y permite corregir antes de la entrega final.</li>
+          <li>Git conserva la evidencia de cada incremento y facilita integración.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Prácticas adoptadas</h3>
+        <ul>
+          <li>Backlog expresado como requisitos y entregables.</li>
+          <li>Objetivo de sprint con alcance reducido y verificable.</li>
+          <li>Ramas por incremento: <em>database</em> y <em>feature/modulo-usuarios</em>.</li>
+          <li>Definición de terminado: implementación, pruebas, ausencia de secretos y documentación.</li>
+          <li>Revisión de integración antes de mover cambios a <em>main</em>.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Incrementos observados</h3>
+    <table>
+      <tr><th>Incremento</th><th>Resultado observable</th><th>Situación</th></tr>
+      <tr><td>Base del proyecto</td><td>Estructura, README y repositorio Git.</td><td><span class="status done">REALIZADO</span></td></tr>
+      <tr><td>Interfaz y módulos</td><td>FXML, controladores, servicios, repositorio mock y pruebas.</td><td><span class="status branch">OTRA RAMA</span></td></tr>
+      <tr><td>Persistencia</td><td>Esquema, índices, seed, datos y pruebas SQL.</td><td><span class="status done">RAMA DATABASE</span></td></tr>
+      <tr><td>Integración final</td><td>JDBC real, validación extremo a extremo, backup y paquete ejecutable.</td><td><span class="status pending">PENDIENTE</span></td></tr>
+    </table>
+
+    <div class="footer"><span>Documento de avance · Scrum adaptado</span><span>Página 11</span></div>
+  </section>
+
+  <section class="page">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Roles del equipo</span></div>
+    <h2>7.2 Roles y responsabilidades</h2>
+    <p>La asignación combina las responsabilidades de Scrum con la división técnica consignada en <code>docs/arquitectura/division-del-equipo.md</code>. En un equipo académico pequeño, Product Owner y Scrum Master también contribuyen como desarrolladores, sin perder la responsabilidad principal indicada.</p>
+
+    <div class="grid-2">
+      <div class="card role po">
+        <h3>Adrian · Product Owner</h3>
+        <p class="small"><strong>Responsabilidad Scrum:</strong> priorizar el Product Backlog, aclarar criterios de aceptación y validar que el incremento responda al objetivo del proyecto.</p>
+        <p class="small"><strong>Responsabilidad técnica:</strong> usuarios, autenticación, roles, sesión, reclamos, custodia y seguridad.</p>
+        <p class="small"><strong>Evidencia:</strong> estructura inicial del repositorio y contribución del incremento de base de datos.</p>
+      </div>
+      <div class="card role sm">
+        <h3>Renato · Scrum Master</h3>
+        <p class="small"><strong>Responsabilidad Scrum:</strong> facilitar la coordinación, visibilizar bloqueos, cuidar el objetivo del sprint y promover la definición de terminado.</p>
+        <p class="small"><strong>Responsabilidad técnica:</strong> SQL Server, JDBC, modelos, repositorios, restricciones, índices, scripts y datos semilla.</p>
+        <p class="small"><strong>Evidencia:</strong> contribuciones al módulo de usuarios y responsabilidad de persistencia definida por el equipo.</p>
+      </div>
+      <div class="card role">
+        <h3>Oscar · Developer (UI/UX)</h3>
+        <p class="small"><strong>Responsabilidad Scrum:</strong> construir el incremento, estimar tareas, revisar cambios y participar en pruebas.</p>
+        <p class="small"><strong>Responsabilidad técnica:</strong> JavaFX, FXML, Scene Builder, CSS, navegación, validación visual y experiencia de usuario.</p>
+        <p class="small"><strong>Contrato de colaboración:</strong> consumir servicios definidos por Adrian y Han sin ejecutar SQL desde la vista.</p>
+      </div>
+      <div class="card role">
+        <h3>Han · Developer (módulos funcionales)</h3>
+        <p class="small"><strong>Responsabilidad Scrum:</strong> construir y probar funcionalidad entregable dentro del sprint.</p>
+        <p class="small"><strong>Responsabilidad técnica:</strong> objetos, búsquedas, imágenes, QR, avisos, indicadores y sus servicios/controladores.</p>
+        <p class="small"><strong>Evidencia:</strong> pruebas de fotos, edición, QR y avisos en la rama funcional.</p>
+      </div>
+    </div>
+
+    <h3>Responsabilidades compartidas</h3>
+    <table>
+      <tr><th>Actividad</th><th>Participación</th></tr>
+      <tr><td>Calidad y pruebas</td><td>Es responsabilidad de todo el Scrum Team; no se limita a un “tester”.</td></tr>
+      <tr><td>Integración</td><td>Oscar valida vistas; Adrian/Han validan servicios; Renato valida persistencia; Adrian acepta el resultado funcional.</td></tr>
+      <tr><td>Documentación</td><td>Cada responsable aporta evidencias de su módulo y el equipo consolida un único informe.</td></tr>
+      <tr><td>Revisión de código</td><td>Al menos otro integrante revisa antes de fusionar a la rama de integración.</td></tr>
+    </table>
+
+    <div class="callout warning small"><strong>Nota para la versión final:</strong> confirmar esta asignación con el equipo e incorporar apellidos completos y códigos de estudiante en la carátula. El archivo consultado identifica a los integrantes por sus nombres de pila y responsabilidades técnicas.</div>
+
+    <div class="footer"><span>Documento de avance · Scrum Team</span><span>Página 12</span></div>
+  </section>
+
+  <section class="page" id="page-13">
+    <div class="header"><strong>Encuentra+ · Informe de avance</strong><span>Estado y siguientes pasos</span></div>
+    <h2>7.3 Estado consolidado, riesgos y siguientes pasos</h2>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Completado o evidenciado</h3>
+        <ul class="checklist">
+          <li>Repositorio Git y ramas de trabajo.</li>
+          <li>División funcional del equipo.</li>
+          <li>Arquitectura por capas definida.</li>
+          <li>Ocho tablas de SQL Server.</li>
+          <li>Restricciones, índices, seed y datos masivos.</li>
+          <li>Consultas de repositorio e indicadores.</li>
+          <li>Casos de prueba SQL definidos.</li>
+          <li>Incremento JavaFX/mock con pruebas en rama funcional.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Pendiente para el próximo incremento</h3>
+        <ol>
+          <li>Corregir la ruta de consultas en <code>rebuild.sh</code>.</li>
+          <li>Integrar las ramas en una historia común y resolver contratos de datos.</li>
+          <li>Configurar y ejecutar JDBC contra SQL Server real.</li>
+          <li>Ejecutar las pruebas SQL y conservar resultados.</li>
+          <li>Probar el flujo registro → publicación → reclamo → aprobación → entrega.</li>
+          <li>Generar/restaurar el backup <code>.bak</code> y documentar su ruta.</li>
+          <li>Completar UML, pruebas, despliegue, mantenimiento y documento final.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>Riesgos del estado actual</h3>
+    <table>
+      <tr><th>Riesgo</th><th>Impacto</th><th>Acción recomendada</th></tr>
+      <tr><td>Ramas sin integración demostrada</td><td>El código y la BD pueden usar contratos distintos.</td><td>Crear rama de integración y acordar modelos/DAO antes de fusionar.</td></tr>
+      <tr><td>Pruebas SQL no ejecutadas</td><td>Las restricciones o scripts podrían fallar en un entorno limpio.</td><td>Reconstruir la BD desde cero y adjuntar evidencia del resultado.</td></tr>
+      <tr><td>Automatización con ruta incorrecta</td><td><code>rebuild.sh</code> puede detenerse al validar consultas.</td><td>Corregir la ruta y volver a ejecutar todo el proceso.</td></tr>
+      <tr><td>Sin backup restaurable</td><td>No se cumpliría el entregable obligatorio de Semana 15.</td><td>Crear <code>/db-backup</code>, generar el <code>.bak</code> y probar <code>RESTORE DATABASE</code>.</td></tr>
+    </table>
+
+    <div class="callout success"><strong>Resultado del avance:</strong> el proyecto ya cuenta con una base técnica y funcional significativa, pero aún se encuentra en etapa de integración. El siguiente hito verificable debe ser una demostración extremo a extremo contra SQL Server, acompañada por pruebas repetibles y documentación de la rama unificada.</div>
+
+    <h3>Fuentes usadas para este avance</h3>
+    <ol class="small">
+      <li>Repositorio del proyecto: <a href="https://github.com/Adrian-Anampa/ProyectoCIB02M.git">https://github.com/Adrian-Anampa/ProyectoCIB02M.git</a>.</li>
+      <li>Rama <code>database</code>: scripts <code>001</code> a <code>005</code>, consultas, pruebas y reconstrucción.</li>
+      <li>Rama <code>feature/modulo-usuarios</code>: división del equipo, requisitos, código JavaFX y pruebas.</li>
+      <li>“Especificaciones de Entrega — Presentación y Sustentación de Proyectos de Software, Semana 15”, CIB02, 2026.</li>
+    </ol>
+
+    <div class="footer"><span>Documento de avance · Próximo hito: integración extremo a extremo</span><span>Página 13</span></div>
+  </section>
+
+</body>
+</html>
